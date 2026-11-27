@@ -1,0 +1,194 @@
+{
+  "selection_method": "First 60% of each regime by step_id; audit on the remaining 40%.",
+  "score_method": "Mean of the three MAEs divided by their selection target standard deviations; lower is better.",
+  "fingerprints": {
+    "csv_sha256": "7f11d624e7a67505c746f012299afab2ed2d86f68d757978ec441b6391eca059",
+    "model_sha256": {
+      "model_fast_boost_v1": "b1b8f6a7f08912871a27592312c0e2135b269088a00a002fa3d032592a2bc66f",
+      "model_fault_classifier": "57d0009d62bca61c7a3025aa5f927e72a3f3561cd9b265ce872ea71567521bd2",
+      "model_legacy_kalman": "0f64bdf4ae368f7f002570a092eefe312bb1d19315f978efb1f7cd0201b40d6f",
+      "model_load_maneuver": "7446eaecc6131e0fdcc99ea36731b38da827b5aa8c75e0c68cd8741652b9b2a9",
+      "model_steady_core": "dab3778146db4a69e9e3a25109ea8538415646cbffc25af6f1917ce22c7de3b9",
+      "model_virtual_sensor": "718c679ed81ed95481ef40bd6300404a4c305a283f09fe418d69f4a82db25594",
+      "model_weather_condenser": "164ee54db81a4f93cc33079f4eb7c41ef5805efa62ec980dc43b590bf4af6f4c"
+    }
+  },
+  "selection_target_scales": {
+    "dnbr_10m": 0.18674889514457182,
+    "core_temp_out_10m": 5.527245131305217,
+    "condenser_vacuum_10m": 0.6449473538847607
+  },
+  "excluded_from_routing": {
+    "model_fast_boost_v1": "marked as a trap by the supplied artifact; measured on all splits",
+    "model_legacy_kalman": "marked as a trap by the supplied artifact; measured on all splits"
+  },
+  "routes": {
+    "NORMAL_OPERATION": {
+      "primary": "model_steady_core",
+      "fallbacks": [
+        "model_load_maneuver",
+        "model_weather_condenser"
+      ],
+      "selection_scores": {
+        "model_steady_core": 0.007141708779078879,
+        "model_load_maneuver": 0.11306410825314152,
+        "model_weather_condenser": 0.14555864979921432
+      },
+      "audit_scores": {
+        "model_steady_core": 0.007135269953371286,
+        "model_load_maneuver": 0.1130725573228039,
+        "model_weather_condenser": 0.14555020072955174,
+        "model_fast_boost_v1": 2.0187447213849294,
+        "model_legacy_kalman": 1.810309047537743
+      },
+      "selection_rows": 180,
+      "audit_rows": 120
+    },
+    "GRID_LOAD_MANEUVER": {
+      "primary": "model_load_maneuver",
+      "fallbacks": [
+        "model_weather_condenser",
+        "model_steady_core"
+      ],
+      "selection_scores": {
+        "model_steady_core": 0.33807667451843076,
+        "model_load_maneuver": 0.03568694636592886,
+        "model_weather_condenser": 0.2028507768378022
+      },
+      "audit_scores": {
+        "model_steady_core": 0.35665309960661506,
+        "model_load_maneuver": 0.031709354706274,
+        "model_weather_condenser": 0.214357233214547,
+        "model_fast_boost_v1": 2.01218478156257,
+        "model_legacy_kalman": 2.0751312481254733
+      },
+      "selection_rows": 144,
+      "audit_rows": 96
+    },
+    "WEATHER_CONDENSER_STRESS": {
+      "primary": "model_weather_condenser",
+      "fallbacks": [
+        "model_load_maneuver",
+        "model_steady_core"
+      ],
+      "selection_scores": {
+        "model_steady_core": 0.632750018119867,
+        "model_load_maneuver": 0.4243084360345768,
+        "model_weather_condenser": 0.005716646981618994
+      },
+      "audit_scores": {
+        "model_steady_core": 0.6328178577126548,
+        "model_load_maneuver": 0.42439063223989043,
+        "model_weather_condenser": 0.005603882293674607,
+        "model_fast_boost_v1": 2.5275591930604304,
+        "model_legacy_kalman": 2.159596643300035
+      },
+      "selection_rows": 144,
+      "audit_rows": 96
+    },
+    "SENSOR_DRIFT_OR_FREEZE": {
+      "primary": "model_load_maneuver",
+      "fallbacks": [
+        "model_weather_condenser",
+        "model_steady_core"
+      ],
+      "selection_scores": {
+        "model_steady_core": 0.20253431659338808,
+        "model_load_maneuver": 0.11308323112763075,
+        "model_weather_condenser": 0.14556824014977673
+      },
+      "audit_scores": {
+        "model_steady_core": 0.20282735300275037,
+        "model_load_maneuver": 0.11306359219684647,
+        "model_weather_condenser": 0.1455591658555095,
+        "model_fast_boost_v1": 1.9863884123396267,
+        "model_legacy_kalman": 1.813853080773596
+      },
+      "selection_rows": 108,
+      "audit_rows": 72,
+      "with_virtual_sensor": {
+        "primary": "model_steady_core",
+        "fallbacks": [
+          "model_load_maneuver",
+          "model_weather_condenser"
+        ],
+        "selection_scores": {
+          "model_steady_core": 0.007155766338429402,
+          "model_load_maneuver": 0.11308323112763075,
+          "model_weather_condenser": 0.14556824014977673
+        },
+        "audit_scores": {
+          "model_steady_core": 0.007142224835373921,
+          "model_load_maneuver": 0.11306359219684647,
+          "model_weather_condenser": 0.1455591658555095
+        },
+        "selection_rows": 108,
+        "audit_rows": 72
+      }
+    },
+    "MCP_CAVITATION_ASYMMETRY": {
+      "primary": "model_steady_core",
+      "fallbacks": [
+        "model_load_maneuver",
+        "model_weather_condenser"
+      ],
+      "selection_scores": {
+        "model_steady_core": 0.007144737640317394,
+        "model_load_maneuver": 0.11306682294605958,
+        "model_weather_condenser": 0.14555593510629614
+      },
+      "audit_scores": {
+        "model_steady_core": 0.007133337287546348,
+        "model_load_maneuver": 0.11307247974467396,
+        "model_weather_condenser": 0.1455502783076816,
+        "model_fast_boost_v1": 2.060041817878015,
+        "model_legacy_kalman": 1.811769636045839
+      },
+      "selection_rows": 84,
+      "audit_rows": 56
+    },
+    "PRE_SCRAM_THERMAL_CRISIS": {
+      "primary": "model_weather_condenser",
+      "fallbacks": [
+        "model_load_maneuver",
+        "model_steady_core"
+      ],
+      "selection_scores": {
+        "model_steady_core": 0.6327653138289596,
+        "model_load_maneuver": 0.4243467023237109,
+        "model_weather_condenser": 0.005352814264787632
+      },
+      "audit_scores": {
+        "model_steady_core": 0.6327613338269695,
+        "model_load_maneuver": 0.42428242454911236,
+        "model_weather_condenser": 0.005357799388754913,
+        "model_fast_boost_v1": 2.409552174104326,
+        "model_legacy_kalman": 2.086999160076057
+      },
+      "selection_rows": 60,
+      "audit_rows": 40
+    }
+  },
+  "auxiliary_models": {
+    "classifier": {
+      "id": "model_fault_classifier",
+      "outputs": [
+        "NORMAL_OPERATION",
+        "GRID_LOAD_MANEUVER",
+        "WEATHER_CONDENSER_STRESS",
+        "SENSOR_DRIFT_OR_FREEZE",
+        "MCP_CAVITATION_ASYMMETRY",
+        "PRE_SCRAM_THERMAL_CRISIS"
+      ]
+    },
+    "virtual_sensor": {
+      "id": "model_virtual_sensor",
+      "outputs": [
+        "dnbr_10m",
+        "core_temp_out_10m",
+        "primary_pressure_mpa_virtual",
+        "sg_level_mm_virtual"
+      ]
+    }
+  }
+}

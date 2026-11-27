@@ -1,0 +1,157 @@
+{
+  "rows": 1200,
+  "routes": {
+    "model_steady_core": 655,
+    "model_load_maneuver": 205,
+    "model_weather_condenser": 340
+  },
+  "transitions": [
+    {
+      "step": 1,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 301,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 306,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 307,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 345,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 352,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 390,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 393,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 412,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 419,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 457,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 462,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 481,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 486,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 524,
+      "regime": "NORMAL_OPERATION",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 531,
+      "regime": "GRID_LOAD_MANEUVER",
+      "model": "model_load_maneuver"
+    },
+    {
+      "step": 541,
+      "regime": "WEATHER_CONDENSER_STRESS",
+      "model": "model_weather_condenser"
+    },
+    {
+      "step": 781,
+      "regime": "SENSOR_DRIFT_OR_FREEZE",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 961,
+      "regime": "MCP_CAVITATION_ASYMMETRY",
+      "model": "model_steady_core"
+    },
+    {
+      "step": 1101,
+      "regime": "PRE_SCRAM_THERMAL_CRISIS",
+      "model": "model_weather_condenser"
+    }
+  ],
+  "faults_and_restorations": {
+    "pressure_primary": 180,
+    "restored_pressure_primary": 180,
+    "pg_level": 180,
+    "restored_pg_level": 180
+  },
+  "errors": {},
+  "audit_rows": 480,
+  "audit_regime_correct": 463,
+  "audit_accuracy": {
+    "adaptive": {
+      "n": 480,
+      "mae": {
+        "dnbr_10m": 0.004679375000000006,
+        "core_temp_out_10m": 0.001581249999999912,
+        "condenser_vacuum_10m": 9.166666666666953e-05
+      },
+      "normalized_mae": 0.008495085264533261
+    },
+    "model_load_maneuver": {
+      "n": 480,
+      "mae": {
+        "dnbr_10m": 0.0896597916666668,
+        "core_temp_out_10m": 0.20623541666666748,
+        "condenser_vacuum_10m": 0.024229166666666673
+      },
+      "normalized_mae": 0.1849963335654324
+    },
+    "model_steady_core": {
+      "n": 480,
+      "mae": {
+        "dnbr_10m": 0.12634583333333332,
+        "core_temp_out_10m": 0.3958625000000012,
+        "condenser_vacuum_10m": 0.06631250000000018
+      },
+      "normalized_mae": 0.28366444573840394
+    },
+    "model_weather_condenser": {
+      "n": 480,
+      "mae": {
+        "dnbr_10m": 0.06496520833333322,
+        "core_temp_out_10m": 0.06028124999999894,
+        "condenser_vacuum_10m": 9.166666666666953e-05
+      },
+      "normalized_mae": 0.11964099724731758
+    }
+  }
+}
